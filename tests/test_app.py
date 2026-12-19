@@ -48,6 +48,13 @@ class ProductApiTest(unittest.TestCase):
         product = self.client.get(f"/api/products/{product_id}").get_json()
         self.assertEqual(product, {"id": product_id, "name": "Salt", "price": 19})
 
+    def test_update_price_to_zero(self):
+        product_id = self.add_product("Sugar", 32)
+        response = self.client.patch(f"/api/products/{product_id}", json={"price": 0})
+        self.assertEqual(response.status_code, 200)
+        product = self.client.get(f"/api/products/{product_id}").get_json()
+        self.assertEqual(product, {"id": product_id, "name": "Sugar", "price": 0})
+
     def test_delete_product(self):
         product_id = self.add_product()
         self.assertEqual(self.client.delete(f"/api/products/{product_id}").status_code, 200)

@@ -57,7 +57,7 @@ class Product(Resource):
         }
         if args["name"]:
             data["name"] = args["name"]
-        if args["price"]:
+        if args["price"] is not None:
             data["price"] = args["price"]
         update_product(**data)
         return {"message": "Product updated successfully."}, 200

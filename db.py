@@ -45,7 +45,7 @@ def update_product(product_id, name=None, price=None):
     if product:
         if name:
             product.name = name
-        if price:
+        if price is not None:
             product.price = price
         product.save()
         return product

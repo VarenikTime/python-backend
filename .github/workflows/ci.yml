@@ -1,0 +1,46 @@
+name: Python CI
+
+on:
+  # Run on every push to main
+  push:
+    branches: [main]
+  # Allow manual runs from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install software (Python 3.11)
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Clone the project
+        uses: actions/checkout@v7
+
+      - name: Download dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build the project
+        run: |
+          python -m compileall app.py db.py
+          mkdir -p dist
+          tar -czf dist/python-backend.tar.gz app.py db.py requirements.txt README.md
+          ls -l dist
+
+      - name: Run unit tests
+        run: python -m unittest discover -v
+
+      - name: Upload the build
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-backend
+          path: dist/python-backend.tar.gz

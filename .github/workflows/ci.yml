@@ -4,6 +4,9 @@ on:
   # Run on every push to main
   push:
     branches: [main]
+  # Run when a pull request is opened or gets new commits
+  pull_request:
+    types: [opened, synchronize]
   # Allow manual runs from the Actions tab
   workflow_dispatch:
 

@@ -86,8 +86,8 @@ if __name__ == "__main__":
         return arg_value
     # Create the table
     parser = argparse.ArgumentParser()
-    parser.add_argument('--host', help='deletes all data', default="localhost", type=ipv4_or_localhost_regex_type)
-    parser.add_argument('--port', help='add default data', default=5000, type=int)
+    parser.add_argument('--host', help='host address to listen on', default="localhost", type=ipv4_or_localhost_regex_type)
+    parser.add_argument('--port', help='port to listen on', default=5000, type=int)
     args = parser.parse_args()
     print(args.host, args.port)
     app.run(host=args.host, port=args.port, debug=True)

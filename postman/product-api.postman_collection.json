@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Product API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "productId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "List products",
+      "request": { "method": "GET", "url": "{{baseUrl}}/products" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('status is 200', () => pm.response.to.have.status(200));",
+        "pm.test('body is a list', () => pm.expect(pm.response.json()).to.be.an('array'));"
+      ] } }]
+    },
+    {
+      "name": "Create product",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\": \"Coffee\", \"price\": 150}" },
+        "url": "{{baseUrl}}/products"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('status is 201', () => pm.response.to.have.status(201));",
+        "pm.collectionVariables.set('productId', pm.response.json().productId);"
+      ] } }]
+    },
+    {
+      "name": "Update price",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"price\": 175}" },
+        "url": "{{baseUrl}}/products/{{productId}}"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('status is 200', () => pm.response.to.have.status(200));"
+      ] } }]
+    },
+    {
+      "name": "Get product",
+      "request": { "method": "GET", "url": "{{baseUrl}}/products/{{productId}}" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('status is 200', () => pm.response.to.have.status(200));",
+        "pm.test('price was updated', () => pm.expect(pm.response.json().price).to.eql(175));"
+      ] } }]
+    },
+    {
+      "name": "Delete product",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/products/{{productId}}" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('status is 200', () => pm.response.to.have.status(200));"
+      ] } }]
+    },
+    {
+      "name": "Deleted product is not found",
+      "request": { "method": "GET", "url": "{{baseUrl}}/products/{{productId}}" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('status is 404', () => pm.response.to.have.status(404));"
+      ] } }]
+    }
+  ]
+}
